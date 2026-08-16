@@ -1,0 +1,4 @@
+spring.application.name=Vitaline
+vitaline.seed=false
+vitaline.jwt.secret=test-secret-key-please-use-at-least-32b
+vitaline.jwt.expiration-ms=3600000

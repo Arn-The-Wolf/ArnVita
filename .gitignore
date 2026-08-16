@@ -1,0 +1,14 @@
+target/
+.idea/
+.vscode/
+*.iml
+.DS_Store
+.env
+.env.local
+node_modules/
+frontend/
+mobile/node_modules/
+mobile/.expo/
+mobile/dist/
+*.log
+.vercel/

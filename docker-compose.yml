@@ -1,0 +1,37 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: vitaline-db
+    environment:
+      POSTGRES_DB: vitaline
+      POSTGRES_USER: vitaline
+      POSTGRES_PASSWORD: vitaline
+    ports:
+      - "5432:5432"
+    volumes:
+      - vitaline_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vitaline -d vitaline"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+    container_name: vitaline-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/vitaline
+      SPRING_DATASOURCE_USERNAME: vitaline
+      SPRING_DATASOURCE_PASSWORD: vitaline
+      JWT_SECRET: ${JWT_SECRET:-local-dev-change-me-use-a-long-random-secret}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:8081,http://localhost:19006}
+      PORT: 8080
+    ports:
+      - "8080:8080"
+
+volumes:
+  vitaline_pg:
